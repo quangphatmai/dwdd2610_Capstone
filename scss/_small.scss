@@ -1,0 +1,309 @@
+/* Prevent adjustments of font size after orientation changes in IE on Windows Phone and in iOS.  */
+html {
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+/*  Apply a natural box layout model to all elements  */
+* {
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+} // end all elements
+
+/* --------------------------- BODY --------------------------- */
+body {
+  font-family: $defaultFont;
+  font-weight: $lightWeight;
+  min-width: 320px;
+}
+
+/* --------------------------- HEADER --------------------------- */
+#headerWrapper {
+  border-bottom: 1px solid $greyColor;
+}
+header {
+  display: grid;
+  grid-template-columns: 50px auto 44px;
+  column-gap: $gutter;
+  align-items: center; //vertically
+  padding: 0.5rem $gutter;
+  span {
+    font-size: 1.6rem;
+    font-weight: $lightWeight;
+    color: $primaryColor;
+  }
+} // end header
+
+/* --------------------------- NAVIGATION STUFF GOES HERE --------------------------- */
+
+.hamburger-button:before {
+  content: "\2630";
+}
+
+.hamburger-button {
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+}
+
+.hamburger-button.open:before {
+  content: "\2715";
+}
+
+#navWrapper {
+  width: 100%;
+  position: relative;
+  nav {
+    ul {
+      z-index: 10;
+      margin: 0;
+      padding: 0;
+      position: absolute;
+      background-color: $primaryColor;
+      right: 0;
+      width: 100%;
+      li {
+        list-style: none;
+        a {
+          text-decoration: none;
+          color: $onDarkColor;
+          padding: 1rem;
+          display: block;
+          text-align: right;
+        }
+      }
+
+      li.active {
+        a {
+          color: $navActiveColor;
+        }
+      }
+    }
+  }
+}
+
+.nav-links {
+  display: none;
+}
+
+.nav-links.open {
+  display: block;
+}
+
+/* --------------------------- MAIN --------------------------- */
+main {
+  h1 {
+    padding: 0.5rem $gutter.5rem $gutter;
+    font-size: 1.5rem;
+    color: $secondaryColor;
+    font-weight: $lightWeight;
+  }
+  p {
+    padding: 0.5rem $gutter;
+    color: $textColor;
+    line-height: $leading;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+
+  h2 {
+    margin-left: 1rem;
+    color: $primaryColor;
+    margin-bottom: 0.5rem;
+  }
+} // end main
+
+// Page name section
+.page-name {
+  text-align: center;
+  h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: $secondaryColor;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0;
+    color: $textColor;
+    line-height: $leading;
+  }
+}
+
+// Hero video section
+.hero-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  video {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .hero-overlay-text {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    border-radius: 12px;
+    width: 60%;
+    height: 90%;
+    background-color: $overlaySurfaceColor;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    h3 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+      margin-top: 0.25rem;
+    }
+
+    p {
+      padding-left: 0;
+      font-size: 0.85rem;
+      margin: 0.25rem 0;
+    }
+
+    a {
+      font-size: 0.85rem;
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      background-color: $primaryColor;
+      color: $onDarkColor;
+      text-decoration: none;
+      margin-top: 0rem;
+      align-self: flex-end;
+    }
+  }
+}
+
+//Service cards section
+
+.service-cards-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 1rem $gutter;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  background-color: $cardSurfaceColor;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px $shadowColor;
+  h3 {
+    margin-top: 0;
+    color: $secondaryColor;
+  }
+
+  img {
+    border-radius: 8px;
+  }
+
+  ul {
+    text-align: left;
+    padding-left: 1.5rem;
+    margin: 1rem 0 0.5rem 0;
+
+    li {
+      margin-bottom: 0.5rem;
+      color: $mutedTextColor;
+    }
+  }
+
+  button {
+    margin-top: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background-color: $primaryColor;
+    color: $onDarkColor;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: fit-content;
+    align-self: flex-end;
+  }
+}
+
+// Clients section
+.clients-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 2rem $gutter;
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+}
+
+/* --------------------------- FOOTER --------------------------- */
+#footerWrapper {
+  background-color: $primaryColor;
+} // end footer wrapper
+
+.location-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.contact-info {
+  margin: 0 auto;
+  max-width: 1280px;
+  background-color: $overlaySurfaceColor;
+  width: 100%;
+  color: $textColor;
+  padding: 1rem 0;
+  border-radius: 12px;
+  a {
+    font-size: 2rem;
+    color: $secondaryColor;
+    text-decoration: none;
+    padding: 1rem;
+    font-weight: 500;
+  }
+}
+
+.location {
+  background-color: $overlaySurfaceColor;
+  border-radius: 12px;
+  padding: 1.5rem;
+  color: $textColor;
+  text-align: left;
+  h4 {
+    margin-top: 0;
+    color: $secondaryColor;
+    font-size: 1.2rem;
+  }
+
+  p {
+    font-size: 1rem;
+    margin-left: 1rem;
+  }
+}
+
+footer {
+  font-size: 0.85rem;
+  padding: 1rem $gutter;
+  color: $greyColor;
+  text-align: center;
+  line-height: $leading;
+  a {
+    color: $greyColor;
+  }
+} // end footer

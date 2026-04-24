@@ -1,0 +1,91 @@
+/* NAVIGATION STUFF GOES HERE  */
+
+#navWrapper {
+  nav {
+    ul {
+      width: 30%;
+    }
+  }
+}
+
+// MAIN STUFF GOES HERE
+
+// Hero video section
+.hero-container {
+  .hero-overlay-text {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    transform: translateY(-50%);
+    border-radius: 12px;
+    width: 35%;
+    height: 80%;
+
+    h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.26rem;
+      margin-top: 0.5rem;
+    }
+
+    p {
+      padding-left: 0;
+      font-size: 0.9rem;
+      margin: 0.5rem 0;
+    }
+
+    a {
+      font-size: 0.9rem;
+      padding: 0.5rem 0.75rem;
+      margin-top: 0.5rem;
+    }
+  }
+}
+
+// Services section
+
+.service-cards-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem $gutter;
+}
+
+// Clients section
+
+.clients-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+  padding: 2rem $gutter;
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+}
+
+// footer
+
+.location-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+margin-top: 1rem;
+}
+
+.location {
+  background-color: $overlaySurfaceColor;
+  border-radius: 12px;
+  padding: 1rem;
+  color: $textColor;
+  text-align: left;
+  h4 {
+    margin-top: 0;
+    color: $secondaryColor;
+    font-size: 1rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+  }
+}
